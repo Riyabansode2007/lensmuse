@@ -1,0 +1,17 @@
+# Render Blueprint for LensMuse (one-click Node.js web service)
+# Deploys BOTH the React frontend (dist/) and Express AI backend (/api/*).
+services:
+  - type: web
+    name: lensmuse
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false # Render will prompt you to enter your secret API key safely
